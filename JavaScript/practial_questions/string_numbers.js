@@ -14,6 +14,11 @@
 // }
 // console.log("Ans: "+str1Ans) //hseham
 
+// Approach 3 With reduce (reduce notes check below)
+
+// const str1="mahesh"
+// console.log((str1.split("").reduce((ans,cVal)=>[cVal,...ans],[])).join(""))
+
 
 // **Pattern:** String → Array → Reverse → String
 
@@ -37,6 +42,109 @@
 // **Interview Note:** Remember the `split → reverse → join` pattern for simple string reversal.
 
 // We'll follow this same short format for every upcoming problem.
+
+
+
+
+
+// 
+// 
+// Let's see how we can use the reduce method 
+// /1. Find teh Sum of Array
+// const arr1=[1,2,3,4,5];
+// console.log(arr1.reduce((sum,cVal)=>sum+cVal,0)) //15
+
+// /2. Count the Occurences
+// const arr12=["banana","cashew","apple","almonds","banana","cashew"]
+// console.log(arr12.reduce((fruits,fruit)=>{
+//   fruits[fruit]=(fruits[fruit] || 0)+1; return fruits},{})) //{ banana: 2, cashew: 2, apple: 1, almonds: 1 }
+
+// /3.Finding the Max
+// const arr13=[14, 82, 3, 95, 41];
+// console.log(arr13.reduce((max,no)=>no>max?no:max,0))
+
+// /4. Flatten the Array
+// const arr14=[[1, 2], [3, 4], [5]]
+// console.log(arr14.reduce((ansArr,cVal)=>ansArr.concat(cVal),[]))
+
+// /5. Group by role 
+// const arr15 = [
+//   { name: "Aarav", role: "dev" },
+//   { name: "Meera", role: "design" },
+//   { name: "Rohan", role: "dev" }
+// ];
+// console.log(arr15.reduce((rolesObject,cObj)=>{
+//   if(!rolesObject[cObj.role])
+//     rolesObject[cObj.role]=[];
+//   rolesObject[cObj.role].push(cObj.name);
+//   return rolesObject;
+// },{})) //{ dev: [ 'Aarav', 'Rohan' ], design: [ 'Meera' ] }
+
+//  /6. Remove Duplictaes
+// const arr16=[1, 2, 2, 3, 4, 4, 5];
+// console.log(arr16.reduce((ansArr,cVal)=>{ansArr.includes(cVal)?null:ansArr.push(cVal);
+//   return ansArr;
+// },[])) //[ 1, 2, 3, 4, 5 ]
+
+
+// 
+// /## **4. JavaScript&#x20;**`reduce()`**&#x20;– Practical Notes**
+
+// **Definition:** `reduce()` processes array elements one by one and accumulates them into a single result. The result can be a number, string, array, or object.
+
+// ### **Basic understanding**
+
+// - `accumulator` – Stores the result from previous iterations.
+// - `currentValue` – Current element being processed.
+// - `initialValue` – Starting value of the accumulator.
+// - `return` – Updates the accumulator for the next iteration.
+
+// ### **Patterns we practised**
+
+// | Problem           | Accumulator    | Initial Value |
+// | ----------------- | -------------- | ------------- |
+// | Sum of Array      | Sum            | `0`           |
+// | Count Occurrences | Object         | `{}`          |
+// | Find Maximum      | Maximum number | `0`\*         |
+// | Flatten Array     | Array          | `[]`          |
+// | Group by Role     | Object         | `{}`          |
+// | Remove Duplicates | Array          | `[]`          |
+
+// *For maximum, `0` works for the given positive numbers. For general arrays, use the first element or `-Infinity`.*
+
+// ### **Important concepts to remember**
+
+// 1. **Implicit return:** Use when returning a single expression.
+// 2. **Explicit return:** Use `{}` when writing multiple statements. Don't forget `return accumulator`.
+// 3. **Ternary operator:** Short alternative for simple `if-else` conditions.
+// 4. **Object frequency pattern:**
+
+// `obj[key] = (obj[key] || 0) + 1`
+
+// Gets the existing count or starts at `0`, then increments it.
+
+// 5\. **Grouping pattern:**
+
+// - Check whether the key exists.
+// - If not, initialize an empty array.
+// - Push the required value into that array.
+
+// 6\. **Duplicate removal:** Use `includes()` to check whether an element already exists before pushing it.
+
+// ### **Most important takeaway**
+
+// `reduce()` is not limited to calculating sums. By changing the initial value and accumulator type, we can build:
+
+// - Numbers → Sum, count, maximum.
+// - Objects → Frequency counting, grouping.
+// - Arrays → Flattening, removing duplicates.
+
+// **Remember:** The initial value determines what type of result you're building, and the returned accumulator carries that result into the next iteration.
+
+
+
+
+
 
 
 
@@ -110,6 +218,8 @@
 
 
 
+
+
 // 
 // 
 // 3. Count Voewls in the String
@@ -166,3 +276,7 @@
 // **Interview Note:** Both approaches are simple. Prefer the loop with `includes()` when explaining your logic; use regex when a concise solution is appropriate.
 
 
+
+// 
+// 
+// 4. 
