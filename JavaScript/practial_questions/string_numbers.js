@@ -43,6 +43,14 @@
 
 // We'll follow this same short format for every upcoming problem.
 
+// 
+// Approach 3: With Unshift
+// const arrRev=(arr)=>{
+//   const ans=[];
+//   for(let a of arr)ans.unshift(a);
+//   return ans;
+// }
+// console.log(arrRev([1,2,3,4,5])); //[ 5, 4, 3, 2, 1 ]
 
 
 
@@ -279,4 +287,25 @@
 
 // 
 // 
-// 4. 
+// 4. Count Charcter Frequency
+// with the object for key and value 
+// const freq=(str)=>{
+// const ans={}
+// for(let ch of str){
+//   ans[ch]=(ans[ch] || 0)+1;
+// }
+// return ans;
+// }
+// console.log(freq("mahesh")); //{ m: 1, a: 1, h: 2, e: 1, s: 1 }
+
+// // with the array and reduce method
+
+// const freq1=(str)=>{
+// const ans=[];
+// // console.log("str.split: ",str.split(""));
+// // console.log("str.split: ",str.split("").reduce((acc,cval)=>cval,""));
+
+// console.log(str.split("").reduce((acc,cval)=>{acc[cval]=(acc[cval] || 0)+1; return acc;},{}));
+// }
+// console.log(freq1("mahesh")); //{ m: 1, a: 1, h: 2, e: 1, s: 1 }
+
