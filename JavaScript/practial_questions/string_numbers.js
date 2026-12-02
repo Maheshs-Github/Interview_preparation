@@ -309,3 +309,109 @@
 // }
 // console.log(freq1("mahesh")); //{ m: 1, a: 1, h: 2, e: 1, s: 1 }
 
+
+
+
+// **Pattern:** Object + Key-Value + Counting
+
+// **Understanding:**
+
+// - Use an object where each character is a key and its count is the value.
+// - `ans[ch] || 0` – Get existing count or initialize with `0`.
+// - Increment count using `+1`.
+
+// **Using&#x20;**`reduce()`**:**
+
+// - Initial value: `{}` (empty object).
+// - Accumulator (`acc`) stores the frequency object.
+// - Current value (`cval`) represents the current character.
+// - **Always return&#x20;**`acc` so it carries forward to the next iteration.
+
+// **Important:** Without `return acc`, the accumulator becomes `undefined` in the next iteration.
+
+// **Key Pattern to Remember:**
+
+// ```
+// obj[key] = (obj[key] || 0) + 1;
+// ```
+
+// **Complexity:**
+
+// - Time: O(n)
+// - Space: O(k), where k is the number of distinct characters.
+
+
+
+
+
+// 
+// 
+// 5. Find the first non-repeating character
+const firstNonRep=(str)=>{
+  const freq={}
+  for(let s of str) freq[s]=(freq[s] || 0)+1;
+
+  // as we had the object , i just travsed on the object and checke dtehvalue equal to 1 , the Object.values and Object.keys and getting the key values in array from entries is imp 
+  // for(let [key,value] of Object.entries(freq)){
+  //   // console.log("f: ",Object.keys(f))
+  //   if(value==1) return key;
+  // }
+
+  // we can use the fine as well 
+  return [...str].find((char)=>freq[char]===1);
+}
+console.log(firstNonRep("aabbcdd"));
+
+
+
+// ### **6. Find the First Non-Repeating Character**
+
+// **Pattern:** Frequency Counting + Traversal
+
+// **Understanding:**
+
+// 1. First traversal: Build a frequency object to count each character.
+// 2. Second traversal: Find the first character whose frequency is `1`.
+// 3. Return that character.
+
+// **Two approaches:**
+
+// - `Object.entries()` – Gives `[key, value]` pairs from an object.
+// - `find()` – Returns the first element satisfying a condition.
+
+// **Important methods:**
+
+// | Method                | Purpose                        |
+// | --------------------- | ------------------------------ |
+// | `Object.keys(obj)`    | Returns an array of keys       |
+// | `Object.values(obj)`  | Returns an array of values     |
+// | `Object.entries(obj)` | Returns key-value pairs        |
+// | `find()`              | Returns first matching element |
+
+// ### **Dot vs Bracket Notation**
+
+// - `obj.key` – Accesses the literal property named `key`.
+// - `obj[key]` – Uses the value stored in the variable `key` as the property name.
+
+// Example:
+
+// ```
+// const freq = { a: 2, char: 99 };
+// const char = "a";
+
+// freq.char;  // 99
+// freq[char]; // 2
+// ```
+
+// **Key Takeaways:**
+
+// - Use bracket notation when the property name is stored in a variable.
+// - `find()` is useful when you need the first matching element.
+// - Frequency counting + second traversal is a common interview pattern.
+
+// **Complexity:**
+
+// - Time: O(n)
+// - Space: O(k), where k is the number of distinct characters.
+
+// **Remember:** First count, then find.
