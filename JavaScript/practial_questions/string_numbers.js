@@ -347,20 +347,20 @@
 // 
 // 
 // 5. Find the first non-repeating character
-const firstNonRep=(str)=>{
-  const freq={}
-  for(let s of str) freq[s]=(freq[s] || 0)+1;
+// const firstNonRep=(str)=>{
+//   const freq={}
+//   for(let s of str) freq[s]=(freq[s] || 0)+1;
 
-  // as we had the object , i just travsed on the object and checke dtehvalue equal to 1 , the Object.values and Object.keys and getting the key values in array from entries is imp 
-  // for(let [key,value] of Object.entries(freq)){
-  //   // console.log("f: ",Object.keys(f))
-  //   if(value==1) return key;
-  // }
+//   // as we had the object , i just travsed on the object and checke dtehvalue equal to 1 , the Object.values and Object.keys and getting the key values in array from entries is imp 
+//   // for(let [key,value] of Object.entries(freq)){
+//   //   // console.log("f: ",Object.keys(f))
+//   //   if(value==1) return key;
+//   // }
 
-  // we can use the fine as well 
-  return [...str].find((char)=>freq[char]===1);
-}
-console.log(firstNonRep("aabbcdd"));
+//   // we can use the fine as well 
+//   return [...str].find((char)=>freq[char]===1);
+// }
+// console.log(firstNonRep("aabbcdd"));
 
 
 
@@ -415,3 +415,59 @@ console.log(firstNonRep("aabbcdd"));
 // - Space: O(k), where k is the number of distinct characters.
 
 // **Remember:** First count, then find.
+
+
+
+// 
+// 
+// Let's see how we faltten the Array
+const flat=(a,depth)=>{
+  // 
+  // with flat and default level
+  // return a.flat();
+  // [ 1, 2, 3, 4, 5, 6, [ 7, 8, [ 9, 10 ] ] ]
+
+  // 
+  // with flat and depth 
+  // return a.flat(Infinity)
+//   [
+//   1, 2, 3, 4,  5,
+//   6, 7, 8, 9, 10
+// ]
+
+  // with reduce and concat, for depth 1 only
+  // return a.reduce((acc,cVal)=>acc.concat(cVal),[])
+  // [ 1, 2, 3, 4, 5, 6, [ 7, 8, [ 9, 10 ] ] ]
+
+  // 
+  // let's see with the recursive approach
+  // let result=[];
+  // for(let element of a){
+  //   if(Array.isArray(element) ){
+  //     result=result.concat(flat(element))
+  //   }
+  //   else{
+  //     result.push(element);
+  //   }
+  //   }
+  //   return result;
+//     [
+//   1, 2, 3, 4,  5,
+//   6, 7, 8, 9, 10
+// ]
+
+// 
+// if we say our array has to be 2d always
+  let result=[];
+  for(let element of a){
+    if(Array.isArray(element) && depth>0 ){
+      result=result.concat(flat(element,depth-1))
+    }
+    else{
+      result.push(element);
+    }
+    }
+    return result;
+}
+const arr = [[1, 2], [3, 4],[5,6,[7,8,[9,10]]]];
+console.log(flat(arr,2));

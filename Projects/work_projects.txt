@@ -1,0 +1,68 @@
+## What the project does
+
+This is a full-stack **film-industry hiring and casting platform**, branded in parts of the code as **Starplify**. It connects talent/job seekers—such as actors, models, and influencers—with recruiters who post projects and manage applications. It also includes public-facing project and talent pages, plus admin and approval dashboards.
+
+The repository’s README is only a placeholder, so this explanation is based on the code structure and key files rather than project documentation.
+
+### Stack
+
+- **Languages:** JavaScript, with CSS and HTML.
+- **Frontend:** React 18, Vite, React Router, Redux Toolkit, and TanStack Query.
+- **Backend:** Node.js and Express.
+- **Data and services:** MongoDB with Mongoose; AWS S3 for uploaded files; Socket.IO for real-time messaging. Redis caching middleware is present, though its connection call appears commented out.
+- **Deployment:** Docker Compose, with Nginx serving the built frontend and configured to proxy API requests.
+
+## The end-to-end flow
+
+1. **A visitor browses the public site.**  
+   The frontend serves landing pages, project listings, talent pages, company information, and blog pages. The public and SEO-oriented pages are represented in [`frontend/src/App.jsx`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/frontend/src/App.jsx), while public and SEO API routes are wired into the backend in [`backend/app.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/app.js).
+
+2. **A user signs up or logs in as a job seeker or recruiter.**  
+   The authentication endpoints cover registration, login, verification codes, social login, and password reset. The backend creates separate user and recruiter accounts, then returns an encrypted JWT. See [`backend/routes/v1/auth/index.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/routes/v1/auth/index.js) and [`backend/controller/auth/authController.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/controller/auth/authController.js).
+
+3. **The frontend routes the person to the right workspace.**  
+   The React app has separate areas for users, recruiters, admins, and approvers. Protected routes check the saved login state and role before showing dashboards. On API requests that use `protectRoute`, the backend decrypts and verifies the token, loads the account, and attaches it to the request. See [`frontend/src/App.jsx`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/frontend/src/App.jsx) and [`backend/middleware/protectRoute.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/middleware/protectRoute.js).
+
+4. **Job seekers create profiles and find opportunities.**  
+   The user-side API supports profile setup, portfolio and resume uploads, job browsing and filtering, saving jobs, and applying. Applications connect a job seeker to a job and track stages such as *Applied*, *Shortlisted*, *Interview*, *Hired*, and *Rejected*. See [`backend/routes/v1/user/index.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/routes/v1/user/index.js) and [`backend/model/shared/Job_Application/jobapplication.model.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/model/shared/Job_Application/jobapplication.model.js).
+
+5. **Recruiters post projects and manage candidates.**  
+   Recruiters can set up company information, create and update job/project listings, search talent, shortlist candidates, and schedule or reschedule interviews. A job post has a status such as *pending*, *open*, *paused*, or *closed*, and can reference an assigned approver. See [`backend/routes/v1/recruiter/recruiterRoute.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/routes/v1/recruiter/recruiterRoute.js) and [`backend/model/posting_job/Posting_jobSchema.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/model/posting_job/Posting_jobSchema.js).
+
+6. **Admins and approvers handle platform operations.**  
+   The frontend has admin and approval areas, and backend admin features include managing platform content and reviewing or changing account statuses. The job schema’s pending status and approver field support an approval-related workflow; the exact approval steps should be confirmed against the specific screens or routes you worked on.
+
+7. **The platform supports communication and file handling.**  
+   Messages and conversations are stored in MongoDB. Socket.IO is used to track connected users and emit new-message events. Uploaded files are stored in S3, and the backend can return signed URLs for access. See [`backend/controller/message/message.controller.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/controller/message/message.controller.js), [`backend/socket/socket.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/socket/socket.js), and [`backend/services/awsService.js`](https://github.com/Maheshs-Github/Flim_Industry_Project/blob/06173fae34167bf8cbead734d2a97962caf4b5a2/backend/services/awsService.js).
+
+### How the pieces fit together
+
+The React app presents role-specific pages and calls the Express API under `/api/v1`. Express routes requests to controllers, which apply business logic and read or update MongoDB through Mongoose. Protected endpoints authenticate the user; file workflows use AWS S3; and messaging uses Socket.IO alongside the API. In deployment, Docker Compose defines frontend and backend services, and Nginx serves the frontend build and contains API proxy configuration.
+
+## Interview-ready explanation
+
+You could say:
+
+> “I worked on a full-stack platform for film-industry hiring and casting. It brings job seekers and talent together with recruiters who post projects, search profiles, review applications, and schedule interviews. The frontend is built with React and Vite, and the backend is a Node.js/Express API backed by MongoDB and Mongoose.
+>
+> “The main flow starts with a user or recruiter signing up and completing a role-specific profile. Job seekers can browse and apply for opportunities, while recruiters can create listings and manage applicants through stages such as shortlisting, interviewing, and hiring. The system also includes admin and approval areas, messaging, notifications, and profile or document uploads. JWT-based middleware protects relevant backend endpoints, and AWS S3 and Socket.IO support file access and real-time communication.”
+
+Only say **“I built”** or **“I implemented”** for parts you personally worked on. If asked about technical details, pick one feature you know well—such as authentication, applications, job posting, file uploads, or messaging—and walk through its frontend screen, API route, controller, and data model.
+
+## How to run it
+
+The repository has separate frontend and backend packages. The package scripts show `npm start` for the backend and `dev`/`build` for the frontend. The backend connects to MongoDB using `MONGODBURL`; other configuration is needed for whichever integrations you run.
+
+```bash
+# Backend
+cd backend
+npm install
+npm start
+
+# Frontend, in another terminal
+cd frontend
+yarn install
+yarn dev
+```
+
+The frontend expects `VITE_BACKEND_URL`. The project also references configuration for JWT and token encryption, frontend origin, and AWS services. Don’t publish real credentials; use local environment values. Docker Compose is also provided, but its frontend service mounts host paths for production TLS certificates, so it may need adjustments on a fresh machine.

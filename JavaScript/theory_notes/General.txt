@@ -4351,3 +4351,190 @@ console.log(`${greet("Mahesh")}`);
 
 > **Backticks + `${}` = template literals**
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Both **Debouncing and Throttling** are JavaScript techniques used to control how frequently a function executes when events happen repeatedly.
+
+The main difference is *when* the function executes.
+
+## **1. Debouncing**
+
+**Meaning:** Execute a function only after the user stops triggering an event for a specified amount of time.
+
+Example: Search input.
+
+Suppose a user types `Mahesh`. Instead of calling the API for every keystroke, we wait until the user stops typing for 500ms.
+
+**Debouncing – Search example**
+
+**M**
+
+**a**
+
+**h**
+
+**e**
+
+**s**
+
+**h**
+
+User types continuously
+
+**Wait 500ms after last keystroke**
+
+API called once
+
+**Code:**
+
+```
+function debounce(callback, delay) {
+    let timer;
+
+    return function (...args) {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            callback(...args);
+        }, delay);
+    };
+}
+
+const search = debounce((value) => {
+    console.log("API called:", value);
+}, 500);
+```
+
+Every time `search()` is called, the previous timer is cancelled and a new timer starts.
+
+## **2. Throttling**
+
+**Meaning:** Execute a function at most once within a specified time interval, even if the event happens repeatedly.
+
+Example: Scroll event.
+
+Suppose the user continuously scrolls. Instead of executing the function on every scroll event, we allow it to execute only once every 1000ms.
+
+**Throttling – Scroll example**
+
+Continuous scroll events
+
+**0s**
+
+Execute
+
+**0.5s**
+
+Skip
+
+**1s**
+
+Execute
+
+Illustrative execution timeline for a 1-second throttle.
+
+**Code:**
+
+```
+function throttle(callback, delay) {
+    let lastCall = 0;
+
+    return function (...args) {
+        const now = Date.now();
+
+        if (now - lastCall >= delay) {
+            lastCall = now;
+            callback(...args);
+        }
+    };
+}
+
+const handleScroll = throttle(() => {
+    console.log("Scroll event handled");
+}, 1000);
+```
+
+## **3. Difference between Debounce and Throttle**
+
+| Debounce                      | Throttle                           |
+| ----------------------------- | ---------------------------------- |
+| Waits until events stop       | Executes at controlled intervals   |
+| Executes after the last event | Executes at most once per interval |
+| Search input                  | Scroll event                       |
+| Form validation               | Window resizing                    |
+
+## **4. Remember for interviews**
+
+- **Debounce:** Wait until the user stops performing an action, then execute.
+- **Throttle:** Limit how frequently a function can execute during continuous events.
+
+**Easy way to remember:**
+
+- Debounce = Wait for silence.
+- Throttle = Control the frequency.
+
+These techniques help improve performance and avoid unnecessary function executions, such as excessive API calls or event handling.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+JSON.stringify() converts a JavaScript object into a JSON string, while JSON.parse() converts a JSON string back into a JavaScript object. [1, 2] 
+## Quick Comparison
+
+| Feature | JSON.stringify() | JSON.parse() |
+|---|---|---|
+| Direction | Object → String (Serialization) | String → Object (Deserialization) |
+| Input | JavaScript value or object | Valid JSON-formatted string |
+| Output | Plain text JSON string | JavaScript object, array, or value |
+| Common Use | Sending data to a server or saving to localStorage | Reading data received from an API or localStorage |
+| Optional Args | replacer (filter/transform), space (indentation) | reviver (transform values while parsing) |
+
+## Code Examples
+1. JSON.stringify() (Packing data to send or store)
+
+const user = { name: "Aarav", age: 28 };const jsonString = JSON.stringify(user);
+
+console.log(jsonString); // '{"name":"Aarav","age":28}'
+console.log(typeof jsonString); // "string"
+
+2. JSON.parse() (Unpacking data to use in code)
+
+const jsonString = '{"name":"Aarav","age":28}';const user = JSON.parse(jsonString);
+
+console.log(user.name); // "Aarav"
+console.log(typeof user); // "object"
+
+## Key Caveats to Keep in Mind
+
+* 
+* Strict Syntax on Parse. JSON.parse() throws a SyntaxError if the string uses single quotes instead of double quotes or has trailing commas. Wrap it in a try...catch block when handling untrusted data. [3, 4] 
+* Dropped Data on Stringify. JSON.stringify() ignores functions, undefined, and Symbol properties inside objects. It also converts Date objects into ISO strings and throws a TypeError on circular references or BigInt values. [5] 
+* 
+
