@@ -66,3 +66,42 @@ yarn dev
 ```
 
 The frontend expects `VITE_BACKEND_URL`. The project also references configuration for JWT and token encryption, frontend origin, and AWS services. Don’t publish real credentials; use local environment values. Docker Compose is also provided, but its frontend service mounts host paths for production TLS certificates, so it may need adjustments on a fresh machine.
+
+
+
+
+
+
+
+
+India Offer Resume Headings
+This project is a full-stack offers and events marketplace, with customer, vendor, event organizer, and admin workflows. Resume-ready bullets:
+
+- Built **Offeranto**, a full-stack marketplace for discovering and redeeming local offers, with separate customer, vendor, event organizer, and admin experiences.
+- Developed REST APIs with **Node.js, Express, and MongoDB** for user authentication, vendor and event onboarding, offer management, coupon redemption, and wishlists.
+- Implemented OTP-based sign-in, role-based access controls, and admin review workflows for approving vendors, organizers, and offers.
+- Added background jobs for email and phone OTP delivery, plus scheduled coupon expiry reminders using **BullMQ, Redis, and cron jobs**.
+- Created analytics dashboards for vendors and admins, including redemption trends, revenue by category, top offers, and marketplace metrics.
+- Set up Docker Compose deployment with **Prometheus and Grafana** monitoring, API health checks, and persistent data volumes.
+
+The project files support these feature claims. If you have usage numbers—such as users, vendors, offers, redemptions, or uptime—we can make the bullets stronger with measurable impact.
+
+
+
+Fresher folk resume Headings 
+Yes—there are **real AI features** in this project, so you can highlight them on your resume. The code shows a job portal with AI-powered resume analysis and career guidance, plus a resume builder.
+
+### Resume bullets
+
+- Built a full-stack job portal with **React, Node.js, Express, and MongoDB**, supporting job seekers, recruiters, and administrators.
+- Integrated **Groq-hosted Llama 3.1** to analyze uploaded resumes and return ATS-focused scores, keyword feedback, strengths, and improvement suggestions.
+- Developed AI career guidance that turns a user’s skills into suggested roles, skill gaps, and learning plans.
+- Added AI-assisted resume writing to improve professional summaries and experience descriptions with action-oriented, ATS-friendly language.
+- Implemented recruiter workflows for posting jobs, reviewing applicants, managing applications, and scheduling interviews.
+- Built real-time messaging and notifications, with background email processing using **Socket.IO, BullMQ, and Redis**.
+
+### Catchy project description
+
+**AI-powered recruitment platform that connects job seekers and recruiters with smarter resume feedback, personalized career guidance, and end-to-end hiring workflows.**
+
+For the AI points, name **Groq and Llama 3.1**; the project also includes Gemini dependencies, but the active AI endpoints I found use Groq. Add impact numbers only if you have real usage or performance metrics to support them.

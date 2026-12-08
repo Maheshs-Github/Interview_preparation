@@ -437,6 +437,7 @@ const flat=(a,depth)=>{
 
   // with reduce and concat, for depth 1 only
   // return a.reduce((acc,cVal)=>acc.concat(cVal),[])
+  return a.reduce((acc,cVal)=>[...cVal,acc],)
   // [ 1, 2, 3, 4, 5, 6, [ 7, 8, [ 9, 10 ] ] ]
 
   // 
@@ -457,17 +458,237 @@ const flat=(a,depth)=>{
 // ]
 
 // 
-// if we say our array has to be 2d always
-  let result=[];
-  for(let element of a){
-    if(Array.isArray(element) && depth>0 ){
-      result=result.concat(flat(element,depth-1))
-    }
-    else{
-      result.push(element);
-    }
-    }
-    return result;
+// if we say our array has to be 2d always, if we know the depth 
+  // let result=[];
+  // for(let element of a){
+  //   if(Array.isArray(element) && depth>0 ){
+  //     result=result.concat(flat(element,depth-1))
+  //   }
+  //   else{
+  //     result.push(element);
+  //   }
+  //   }
+  //   return result;
+
+    // 
+// if we say our array has to be 2d always for any dimentions (solution is wrong)
+// let result=[];
+// for(let element of a ){
+//   if(Array.isArray(element)){
+//     if(element.some((innerElement)=>Array.isArray(innerElement)))
+//       result=result.concat(flat(element));
+//     else
+//       result.push(...element);
+//   }
+//   else{
+//     result.push(element);
+//   }
+// }
+// return result;
 }
-const arr = [[1, 2], [3, 4],[5,6,[7,8,[9,10]]]];
-console.log(flat(arr,2));
+// const arr = [[1, 2], [3, 4],[5,6,[7,8,[9,10]]]];
+// const arr = [[1, 2]];
+// console.log(flat(arr,2));
+
+
+
+
+
+
+// ## **7. Flatten an Array**
+
+// **Pattern:** Array Traversal + Recursion + Accumulator
+
+// ### **Approaches we practised**
+
+// | Approach              | Understanding                              |
+// | --------------------- | ------------------------------------------ |
+// | `flat()`              | Flattens one level by default.             |
+// | `flat(Infinity)`      | Flattens all nesting levels.               |
+// | `reduce() + concat()` | Combines sub-arrays into an accumulator.   |
+// | Recursion             | Calls the same function for nested arrays. |
+// | Recursion + depth     | Decreases depth with each recursive call.  |
+
+// ### **Important concepts**
+
+// **1.&#x20;**`flat()`
+
+// - `flat()` → Flattens one level.
+// - `flat(2)` → Flattens two levels.
+// - `flat(Infinity)` → Flattens completely.
+
+// **2.&#x20;**`reduce() + concat()`
+
+// - Initial value: `[]`.
+// - Accumulator stores the resulting array.
+// - `concat()` combines arrays without modifying the original array.
+
+// **3. Recursion**
+
+// - `Array.isArray()` checks whether an element is an array.
+// - If yes, recursively call the same function.
+// - Otherwise, push the element into the result.
+// - Use `concat()` to collect the returned result from each recursive call.
+
+// **4. Recursion with depth**
+
+// - Pass `depth` as an additional parameter.
+// - Decrease it only when entering a nested array.
+// - When `depth` reaches `0`, keep remaining nested arrays as they are.
+
+// ### **Key Takeaways**
+
+// - `some()` checks whether at least one element satisfies a condition.
+// - `...` (spread) expands array elements by one level.
+// - Each recursive call has its own local variables and result.
+// - Always collect the returned value from recursive calls.
+
+// ### **Complexity**
+
+// For an array containing `n` total elements:
+
+// - Time: O(n) for a traversal-based flattening approach.
+// - Space: O(n) for the resulting array, excluding recursion stack.
+
+// ### **Interview Note**
+
+// **Recognize the problem requirements first:**
+
+// - Flatten one level → `flat(1)`
+// - Flatten completely → `flat(Infinity)` or recursion.
+// - Flatten up to a given depth → `flat(depth)` or recursion with a depth parameter.
+
+// **One correction in your practice code:** Your `reduce()` attempt using `[...cVal, acc]` is not the correct accumulator pattern. Remember:
+
+// `acc.concat(cVal)` combines the accumulator with the current element.
+
+// Also, your last custom approach for keeping the deepest arrays intact is not a general solution for every possible input structure, so don't treat it as a standard flattening pattern yet.
+
+
+// 
+// 
+// 7, Anagram or not 
+
+// By finding freq and comparing thrie each key
+// const isAnagram=(str1,str2)=>{
+//   const str1Ans= getFreq(str1);
+//   const str2Ans= getFreq(str2);
+
+//   const keys1=Object.keys(str1Ans);
+
+//   if(str1Ans.length !== str2Ans.length) return false;
+//   return keys1.every((key)=>str1Ans[key]===str2Ans[key])
+
+// }
+
+// const getFreq=(str)=>{
+//   return str.split("").reduce((acc,cVal)=>{acc[cVal]=(acc[cVal] ||0)+1; return acc},{});
+// }
+
+// 
+// LET"S REVISE THE FREQUENCY APPROACH
+const isAnagram=(str1,str2)=>{
+  const str1Freq=(getFreq(str1));
+  const str2Freq=(getFreq(str2));
+
+  const str1keys=Object.keys(str1Freq);
+  const str2keys=Object.keys(str2Freq);
+  if(str1keys.length!==str2keys.length) return false;
+  return str1keys.every((key)=>str1Freq[key]===str2Freq[key])
+}
+const getFreq=(str)=>{
+  return str.split("").reduce((freq,cVal)=>{freq[cVal]=(freq[cVal] || 0)+1;return freq;},{});
+
+}
+
+// By sort , check how sort works 
+// const isAnagram=(a,b)=>{
+//   console.log("a.toLowerCase ",a.toLowerCase().split("").sort()) //[ 'a', 'e', 'h', 'h', 'm', 's' ]
+//   return a.toLowerCase().split("").sort().join("")=== b.toLowerCase().split("").sort().join("");
+// }
+// console.log(isAnagram("mahesh","shhema")); //true
+// console.log(isAnagram("mahesh","shhemama")); //false
+
+
+
+
+// ## **7. Anagram or Not**
+
+// **What is an Anagram?**
+
+// Two strings are anagrams if they contain exactly the same characters with the same frequency, but the order can be different.
+
+// Example: `"mahesh"` and `"shhema"` → `true`
+
+// There are two common approaches.
+
+// ### **1. Frequency Counter Approach**
+
+// **Pattern: Frequency Counting + Object Comparison**
+
+// 1. Create a frequency object for both strings.
+// 2. Use `Object.keys()` to get their unique characters.
+// 3. Compare the number of unique keys.
+// 4. Use `every()` to check whether each character has the same frequency in both objects.
+
+// Example:
+
+// ```
+// "mahesh" → { m: 1, a: 1, h: 1, e: 1, s: 1 }
+// "shhema" → { s: 1, h: 2, e: 1, m: 1, a: 1 }
+// ```
+
+// Correction: These strings are **not** anagrams because `h` occurs twice in the second string.
+
+// ### **2. Sorting Approach**
+
+// **Pattern: Sort + Compare**
+
+// 1. Convert both strings to lowercase (if case should be ignored).
+// 2. Convert strings into arrays using `split("")`.
+// 3. Sort both arrays.
+// 4. Convert them back to strings using `join("")`.
+// 5. Compare both sorted strings.
+
+// ```
+// "mahesh" → ["a", "e", "h", "h", "m", "s"]
+// "shhema" → ["a", "e", "h", "h", "m", "s"]
+// ```
+
+// Both sorted strings are equal, so they are anagrams.
+
+// ### **Understanding&#x20;**`sort()`
+
+// ```
+// [10, 5, 20, 2].sort((a, b) => a - b);
+// // [2, 5, 10, 20]
+// ```
+
+// - `sort()` modifies the original array.
+// - By default, it sorts elements as strings.
+// - `(a, b) => a - b` gives ascending numeric order.
+// - `(a, b) => b - a` gives descending numeric order.
+// - Negative return → `a` comes first.
+// - Positive return → `b` comes first.
+// - Zero → equal for sorting.
+
+// ### **Frequency vs Sorting**
+
+// | Approach          | Time Complexity      | Space Complexity                  |
+// | ----------------- | -------------------- | --------------------------------- |
+// | Frequency Counter | O(n + m)             | O(k)                              |
+// | Sorting           | O(n log n + m log m) | Depends on sorting implementation |
+
+// Here, `k` is the number of unique characters.
+
+// **When to use which?**
+
+// - Frequency Counter: When you need to compare character counts.
+// - Sorting: When you want a simpler approach to check whether two strings contain the same characters.
+
+// **Interview pattern to remember:**
+
+// Whenever a problem asks whether two strings contain the same elements regardless of order, think of:
+
+// 1. Frequency Counter
+// 2. Sorting + Comparison
