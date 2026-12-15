@@ -692,3 +692,38 @@ const getFreq=(str)=>{
 
 // 1. Frequency Counter
 // 2. Sorting + Comparison
+
+
+
+
+
+
+// 8. Capitalize the first letter of each word
+
+// with the map+slice
+// const capitalize=(str)=>{
+//   console.log(str.split(" "));
+//   console.log(str.split(" ").map((s)=>s.charAt(0).toUpperCase()+s.slice(1)).join(" "));
+// }
+
+// capitalize("mahesh mane");
+
+
+// 
+// with for of loop
+const capitalize=(str)=>{
+
+  console.log(str.split(" ").map((word)=>{
+    let ans="";
+    for(let i=0;i<word.length;i++){
+      if(i==0)
+       ans+=word[i].toUpperCase();
+      else
+      ans+=word[i];
+    }
+    
+    return ans;
+
+  }).join(" "))
+}
+capitalize("mahesh mane");
