@@ -1,6 +1,6 @@
 React task - 
-1. basic CRUD 
+1. basic CRUD (Done)
 2. Dollar Convertor 
 3. Traffic Signal 
 4. Object amnupilation 
-5. basic counter 
+5. basic counter (Done)
