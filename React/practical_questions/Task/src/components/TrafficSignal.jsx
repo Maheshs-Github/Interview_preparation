@@ -1,34 +1,97 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 const TrafficSignal = () => {
-  useEffect(() => {
-    let count=0;
-    const OneMin = 2 * 1000;
-    const timerId = setInterval(
-      () =>{ 
-        count=count+1;
-        console.log(`Runs Every 2 Seconds with Count ${count}`);
+  // useEffect(() => {
+  //   let count=0;
+  //   const OneMin = 2 * 1000;
+  //   const timerId = setInterval(
+  //     () =>{ 
+  //       count=count+1;
+  //       console.log(`Runs Every 2 Seconds with Count ${count}`);
       
 
-    if(count==5){
-      clearInterval(timerId);
-      console.log("Interval has Cleared")
-    }
-    },
-      OneMin,
-    );
-    return () => clearInterval(timerId);
-  }, []);
+  //   if(count==5){
+  //     clearInterval(timerId);
+  //     console.log("Interval has Cleared")
+  //   }
+  //   },
+  //     OneMin,
+  //   );
+  //   return () => clearInterval(timerId);
+  // }, []);
+
+  // 
+  // 
+  // Let's Simulate the Rocket Launch 
+  // const [count,setCount]=useState(11);
+  // useEffect(()=>{
+  //   console.log("Let's Start the Countdown")
+  //   const timerId=setInterval(()=>{
+  //     console.log(`${count}`)
+  //     setCount((c)=>c-1);
+  //     if(count===-1){
+  //       clearInterval(timerId);
+  //       console.log("And There u go....... Rocket Launched")
+  //     }
+  //   },1000)
+  //   return ()=>clearInterval(timerId);
+  // },[])
+
+  // 
+  // 
+  // LET"S SEE THE TRAFFIC SIGNAL 
+  // const [signal,setSignal]=useState("");
+  // useEffect(()=>{
+    // const timerId=setInterval(()=>{
+    //   if(signal==="green")
+    //     setSignal("red");
+    //   if(signal==="red")
+    //     setSignal("yellow")
+    //   if(signal==="yellow")
+    //     setSignal("green")
+    //   if(signal==="")
+    //     setSignal("green")
+    // },1000)
+    // we were not getting the current signal, for taht we were adding it in the dependency which causes the rerender 
+    //below approach just takes the current signal value by the callback,
+  //       const timerId=setInterval(()=>{
+  //         setSignal((prev)=>{ if(prev==="red") return "yellow";
+  //           if(prev==="yellow") return "green";
+  //           return "red";
+  //         })
+  //   },1000)
+  //   return()=>clearInterval(timerId)
+  // // },[signal])
+  // },[])
+
+  // 
+  // 
+  // Let's set the diff count for each signal
+  const SIGNAL_CONFIG={
+    red:{duration:5,next:"yellow"},
+    yellow:{duration:2,next:"green"},
+    green:{duration:5,next:"red"},
+  }
+  const [signal,setSignal]=useState("red");
+  useEffect(()=>{
+    const {duration,next}=SIGNAL_CONFIG[signal]
+    const TimerId=setTimeout(()=>{setSignal(next)},Number(duration*1000))
+    return ()=> clearTimeout(TimerId);
+  },[signal])
+
   return (
     <section className="flex p-10 justify-center flex-col items-center gap-10">
       <h1 className=" text-4xl font-semibold">Traffic Signal Simulation</h1>
       <main>
-        <div className="border-2 p-6 flex flex-col gap-3 bg-gray-200">
-          <div className="w-30 h-30 rounded-full bg-red-700/50 "></div>
-          <div className="w-30 h-30 rounded-full bg-yellow-600/50 "></div>
-          <div className="w-30 h-30 rounded-full bg-green-700/50 "></div>
+        <div className="border-2 p-6 flex flex-col gap-3 bg-gray-200"> 
+          <div className={`w-30 h-30 rounded-full ${signal==="red"? "bg-red-700" : "bg-red-700/50" }`}></div>
+          <div className={`w-30 h-30 rounded-full ${signal==="yellow"? "bg-yellow-600" : "bg-yellow-600/50"} `}></div>
+          <div className={`w-30 h-30 rounded-full ${signal==="green"? "bg-green-600" : "bg-green-700/50 "}`}></div>
         </div>
       </main>
+      {/* <main>
+        {count<0?"And There u go....... Rocket Launched":count===11?"Let's Start the Countdown":`${count}`}
+      </main> */}
     </section>
   );
 };
