@@ -67,31 +67,107 @@ const TrafficSignal = () => {
   // 
   // 
   // Let's set the diff count for each signal
-  const SIGNAL_CONFIG={
-    red:{duration:5,next:"yellow"},
-    yellow:{duration:2,next:"green"},
-    green:{duration:5,next:"red"},
-  }
-  const [signal,setSignal]=useState("red");
-  useEffect(()=>{
-    const {duration,next}=SIGNAL_CONFIG[signal]
-    const TimerId=setTimeout(()=>{setSignal(next)},Number(duration*1000))
-    return ()=> clearTimeout(TimerId);
-  },[signal])
+  // const SIGNAL_CONFIG={
+  //   red:{duration:5,next:"yellow"},
+  //   yellow:{duration:2,next:"green"},
+  //   green:{duration:5,next:"red"},
+  // }
+  // const [signal,setSignal]=useState("red");
+  // useEffect(()=>{
+  //   const {duration,next}=SIGNAL_CONFIG[signal]
+  //   const TimerId=setTimeout(()=>{setSignal(next)},Number(duration*1000))
+  //   return ()=> clearTimeout(TimerId);
+  // },[signal])
+
+
+  // 
+  // LET"S REVISE ROCKET LAUNCH AND TRAFFIC SIGNAL 
+
+  // const [time,setTime]=useState(11);
+  // useEffect(()=>{
+  //   const timerId=setInterval(()=>{
+  //     setTime((prevTime)=>{
+  //       console.log("p: ",prevTime," time: ",time)
+  //       if(prevTime<=0){
+  //         clearInterval(timerId);
+  //         return 0;
+  //       }
+  //       return prevTime-1;
+  //   })
+  // },1000);
+  //   return ()=>clearInterval(timerId);
+  // },[])
+
+
+  // 
+  // Traffic Signal
+
+  // with the TimeOut 
+  // const [signal,setSignal]=useState("red");
+  // const SIGNAL_CONFIG={
+  //   red:{duration:5000,next:"yellow"},
+  //   yellow:{duration:1000,next:"green"},
+  //   green:{duration:5000,next:"red"},
+  // }
+  // useEffect(()=>{
+  //   const timer=setTimeout(()=>{
+  //     setSignal(SIGNAL_CONFIG[signal].next)
+  //   },SIGNAL_CONFIG[signal].duration)
+  //   return ()=> clearTimeout(timer);
+
+  // },[signal])
+
+
+  // 
+  // with timeInterval 
+  // const [signal,setSignal]=useState("red");
+  // useEffect(()=>{
+  //   const timer=setInterval(()=>{
+  //     setSignal((prevSignal)=>{
+  //       console.log("signal: ",prevSignal)
+  //       if(prevSignal==="red") return "yellow"
+  //       if(prevSignal==="yellow") return "green"
+  //       return "red";
+  //     })
+  //   },5000)
+  //   return ()=>clearInterval(timer);
+  // },[])
+  
+
+
+
 
   return (
     <section className="flex p-10 justify-center flex-col items-center gap-10">
       <h1 className=" text-4xl font-semibold">Traffic Signal Simulation</h1>
-      <main>
+      {/* <main>
         <div className="border-2 p-6 flex flex-col gap-3 bg-gray-200"> 
           <div className={`w-30 h-30 rounded-full ${signal==="red"? "bg-red-700" : "bg-red-700/50" }`}></div>
           <div className={`w-30 h-30 rounded-full ${signal==="yellow"? "bg-yellow-600" : "bg-yellow-600/50"} `}></div>
           <div className={`w-30 h-30 rounded-full ${signal==="green"? "bg-green-600" : "bg-green-700/50 "}`}></div>
         </div>
-      </main>
+      </main> */}
       {/* <main>
         {count<0?"And There u go....... Rocket Launched":count===11?"Let's Start the Countdown":`${count}`}
       </main> */}
+
+
+      {/*  */}
+      {/* LET"S REVISE ROCKET LAUNCH AND TRAFFIC SIGNAL */}
+      {/* Roket Launch */}
+      {/* {time===11?"Let's Launch this thing with....": (time===0?"And There we go it's went off":`${time}`)} */}
+
+      {/*  */}
+      {/* Let's see the Traffic Signal */}
+      <main className="border-2 p-4 bg-gray-200 flex flex-col justify-center gap-4">
+        <div className={`rounded-full w-30 h-30 ${signal==="red"? "bg-red-600": "bg-red-600/50"}`}></div>
+        <div className={`rounded-full w-30 h-30 ${signal==="yellow"? "bg-yellow-600": "bg-yellow-600/50"}`}></div>
+        <div className={`rounded-full w-30 h-30 ${signal==="green"? "bg-green-600": "bg-green-600/50"}`}></div>
+
+
+      </main>
+
+
     </section>
   );
 };
