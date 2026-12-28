@@ -711,19 +711,130 @@ const getFreq=(str)=>{
 
 // 
 // with for of loop
-const capitalize=(str)=>{
+// const capitalize=(str)=>{
 
-  console.log(str.split(" ").map((word)=>{
-    let ans="";
-    for(let i=0;i<word.length;i++){
-      if(i==0)
-       ans+=word[i].toUpperCase();
-      else
-      ans+=word[i];
-    }
+//   console.log(str.split(" ").map((word)=>{
+//     let ans="";
+//     for(let i=0;i<word.length;i++){
+//       if(i==0)
+//        ans+=word[i].toUpperCase();
+//       else
+//       ans+=word[i];
+//     }
     
-    return ans;
+//     return ans;
+
+//   }).join(" "))
+// }
+// capitalize("mahesh mane");
+
+
+
+// 
+// Let's Revise Capitalize 
+capitalize("mahesh mane");
+// const capitalize=(str)=>{
+//   console.log(str.split(" "))
+// }
+// we get RefrenceError , for function expressions 
+
+// 
+// with function declaration 
+// function capitalize(str){
+//   // console.log(str.split(" ").map((s)=>s));
+//   console.log(str.split(" ").map((s)=>(s.charAt(0).toUpperCase()+s.slice(1))).join(" "));
+// }
+
+function capitalize(str){
+  // const splitted=str.split(" ");
+  // console.log("splitted: ",splitted)
+  console.log(str.split(" ").map((word)=>{
+    let ans=""
+      for(let i=0;i<word.length;i++){
+    if(i==0)
+      ans+=word[i].toUpperCase();
+    else
+      ans+=word[i];
+
+  }
+  return ans;
 
   }).join(" "))
 }
-capitalize("mahesh mane");
+
+
+
+
+// ## **Capitalize – Short Notes**
+
+// ### **1. Function Declaration vs Expression**
+
+// ```javascript
+// // Function Declaration – works before definition
+// capitalize("mahesh");
+
+// function capitalize(str) {
+//   return str;
+// }
+
+// // Function Expression – ReferenceError before initialization
+// const capitalize = (str) => str;
+// ```
+
+// | Type                 | Hoisting                     |
+// | -------------------- | ---------------------------- |
+// | Function declaration | Fully initialized            |
+// | `const` / `let`      | TDZ until initialization     |
+// | `var`                | Initialized with `undefined` |
+
+// ### **2. Capitalize Logic**
+
+// ```javascript
+// function capitalize(str) {
+//   return str.split(" ")
+//     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+//     .join(" ");
+// }
+// ```
+
+// ### **3. Methods to Remember**
+
+// | Method          | Purpose                  |
+// | --------------- | ------------------------ |
+// | `split(" ")`    | String → Array           |
+// | `map()`         | Transform each element   |
+// | `charAt(0)`     | Get first character      |
+// | `toUpperCase()` | Convert to uppercase     |
+// | `slice(1)`      | Get remaining characters |
+// | `join(" ")`     | Array → String           |
+
+// ### **4. Important&#x20;**`slice()`**&#x20;Rules**
+
+// ```javascript
+// "mahesh".slice(1);    // "ahesh"
+// "mahesh".slice(0, 3); // "mah"
+// "mahesh".slice(-2);   // "sh"
+// ```
+
+// - Start index included.
+// - End index excluded.
+// - Negative index counts from the end.
+// - Does not modify the original.
+
+// ### **5. Alternative Pattern**
+
+// Using a loop:
+
+// - Initialize empty string.
+// - Traverse each character.
+// - Capitalize when `i === 0`.
+// - Append remaining characters normally.
+
+// **Complexity:** O(n) time, O(n) space.
+
+// **Main pattern:** `split → map → charAt + slice → join`.
+
+
+
+
+
